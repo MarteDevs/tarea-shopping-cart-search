@@ -38,4 +38,9 @@ public class LoginSteps {
                 .should(seeThat(TheMainScreen.isVisible(), equalTo(true)));
     }
 
+    @And("she searches for the product {string}")
+    public void sheSearchesForTheProduct(String productName) {
+        OnStage.theActorInTheSpotlight()
+                .attemptsTo(edu.pe.cibertec.shooping.tasks.SearchProduct.withName(productName));
+    }
 }
